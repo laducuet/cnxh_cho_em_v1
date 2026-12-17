@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noel CNXHKH 🎄 — Ôn Thi 90 Đề MLN131 Siêu Dễ Nhớ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+  <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
+  <div id="cheerToast" class="cheer-toast" hidden aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <button id="menuToggleBtn" class="icon-btn" aria-label="Mở mục lục" title="Mục lục">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-badge">🎄 Noel</span>
+        <span class="brand-title">Ôn CNXHKH</span>
+      </div>
+      <div class="mobile-actions">
+        <button id="mobileCheerBtn" class="icon-btn" aria-label="Xem mẹo thi nhanh" title="Xem mẹo thi nhanh">🔔</button>
+        <button id="mobileSearchBtn" class="icon-btn" aria-label="Tìm kiếm" title="Tìm kiếm (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button id="mobileThemeBtn" class="icon-btn" aria-label="Đổi giao diện" title="Noel Sáng / Đêm Ấm">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Thanh điều hướng">
+      <div class="sidebar-header">
+        <div class="brand-block">
+          <button class="brand-photo-btn" id="sidebarPhotoBtn" title="Bấm xem ảnh cute Giáng Sinh 🎄">
+            <img src="assets/cozy-photo.jpg" alt="Ảnh cute Giáng Sinh" />
+            <span class="brand-santa-pin">🎄</span>
+          </button>
+          <div>
+            <h1 class="sidebar-title">Noel CNXHKH</h1>
+            <p class="sidebar-subtitle">90 đề thật • 26 câu MLN131</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button id="snowToggleBtn" class="icon-btn desktop-only" aria-label="Bật/Tắt tuyết rơi" title="Bật / Tắt tuyết rơi">❄️</button>
+          <button id="themeToggleBtn" class="icon-btn desktop-only" aria-label="Đổi giao diện Sáng / Tối" title="Noel Sáng / Đêm Ấm">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Christmas Progress Card -->
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="progress-label">🎄 Tiến độ ôn tập</span>
+          <span id="progressPercent" class="progress-value">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressCount">0/26 câu thuộc làu</span>
+          <button id="resetProgressBtn" class="text-link" title="Đặt lại tiến độ">Đặt lại</button>
+        </div>
+      </div>
+
+      <!-- Mini Pomodoro Widget -->
+      <div class="pomo-card">
+        <div class="pomo-left">
+          <span class="pomo-badge" id="pomoPhaseLabel">☕ Tập trung</span>
+          <strong class="pomo-time" id="pomoTimeDisplay">25:00</strong>
+        </div>
+        <div class="pomo-actions">
+          <button id="pomoToggleBtn" class="pomo-btn" title="Bắt đầu / Tạm dừng">▶</button>
+          <button id="pomoResetBtn" class="pomo-btn pomo-btn-ghost" title="Đặt lại 25 phút">↺</button>
+        </div>
+      </div>
+
+      <!-- Search Trigger -->
+      <button id="openSearchBtn" class="search-trigger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Tìm câu hỏi, mẹo nhớ, ví dụ...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <!-- Mode Navigation -->
+      <nav class="mode-nav" aria-label="Chế độ học">
+        <button class="mode-btn active" data-mode="notes">
+          <span class="mode-icon">📚</span>
+          <span>Ôn 26 Câu (Ý chính &amp; Full)</span>
+        </button>
+        <button class="mode-btn" data-mode="mindmap">
+          <span class="mode-icon">🗺️</span>
+          <span>Bản đồ 6 Chủ đề &amp; Bẫy đề</span>
+        </button>
+        <button class="mode-btn" data-mode="flashcards">
+          <span class="mode-icon">🃏</span>
+          <span>Flashcards Lật Thẻ (40 thẻ)</span>
+        </button>
+        <button class="mode-btn" data-mode="practice">
+          <span class="mode-icon">🎮</span>
+          <span>Mini-Game &amp; Bốc Đề 90</span>
+        </button>
+        <button class="mode-btn" data-mode="cheatsheet">
+          <span class="mode-icon">⚡</span>
+          <span>Phao Cấp Tốc 15 Phút</span>
+        </button>
+      </nav>
+
+      <!-- TOC Section -->
+      <div class="toc-section">
+        <div class="toc-header">
+          <span>🎄 MỤC LỤC 26 CÂU TỦ</span>
+        </div>
+        <div class="toc-filter-pills" id="tocFilterPills">
+          <button class="toc-pill active" data-toc-filter="all">Tất cả</button>
+          <button class="toc-pill" data-toc-filter="part1">🔥 Siêu tủ</button>
+          <button class="toc-pill" data-toc-filter="todo">⏳ Chưa thuộc</button>
+          <button class="toc-pill" data-toc-filter="pinned">★ Đã ghim</button>
+        </div>
+        <div id="tocList" class="toc-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="main-content">
+      <!-- Cozy Christmas Polaroid Hero Banner -->
+      <section id="mascotBanner" class="xmas-banner" aria-label="Khung cổ vũ Giáng Sinh"></section>
+
+      <!-- View 1: 26 Questions Study Mode -->
+      <section id="view-notes" class="view-panel active">
+        <div id="notesToolbar" class="notes-toolbar"></div>
+        <div id="questionsContainer" class="questions-container"></div>
+      </section>
+
+      <!-- View 2: Mindmap, Confusion Pairs & Traps -->
+      <section id="view-mindmap" class="view-panel">
+        <div id="mindmapContainer" class="section-container"></div>
+      </section>
+
+      <!-- View 3: Flashcards -->
+      <section id="view-flashcards" class="view-panel">
+        <div id="flashcardsContainer" class="section-container"></div>
+      </section>
+
+      <!-- View 4: Practice Games & Mock Exam -->
+      <section id="view-practice" class="view-panel">
+        <div id="practiceContainer" class="section-container"></div>
+      </section>
+
+      <!-- View 5: Rapid 15-Min Cheat Sheet -->
+      <section id="view-cheatsheet" class="view-panel">
+        <div id="cheatsheetContainer" class="section-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="searchModalTitle">
+    <div class="modal-dialog">
+      <div class="search-modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Tìm nhanh (VD: ST25, nửa nhà nước, 5 yếu tố, hạt nhân, Gôta, 54 dân tộc)..." autocomplete="off" />
+        <button id="closeSearchBtn" class="kbd-btn" title="Đóng (Esc)">Esc</button>
+      </div>
+      <div id="searchModalTitle" class="sr-only">Tìm kiếm nội dung đề cương CNXHKH</div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Polaroid Photo Lightbox Modal -->
+  <div id="photoModal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-label="Xem ảnh Giáng Sinh">
+    <div class="polaroid-modal">
+      <button id="closePhotoBtn" class="polaroid-close" aria-label="Đóng">&times;</button>
+      <div class="polaroid-modal-frame">
+        <img src="assets/cozy-photo.jpg" alt="Ảnh cute mùa Giáng Sinh" />
+      </div>
+      <div class="polaroid-modal-caption">
+        <span>🎄 Merry Christmas • MLN131</span>
+        <button id="modalCheerBtn" class="btn btn-primary btn-sm">❄️ Thả tuyết</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="data-questions.js?v=4"></script>
+  <script defer src="data-study.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
+</body>
+</html>
